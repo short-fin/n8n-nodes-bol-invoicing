@@ -11,6 +11,7 @@ import { NodeConnectionTypes, NodeApiError, NodeOperationError, sleep } from 'n8
 import { randomBytes } from 'crypto';
 
 const BOL_CREDENTIAL = 'bolRetailerOAuth2Api';
+const BASE_URL = 'https://api.bol.com';
 const ACCEPT_JSON = 'application/vnd.retailer.v10+json';
 const ACCEPT_PDF = 'application/vnd.retailer.v10+pdf';
 const ACCEPT_XLSX =
@@ -26,7 +27,7 @@ async function bolRequest(
 	return (await ctx.helpers.httpRequestWithAuthentication.call(
 		ctx,
 		BOL_CREDENTIAL,
-		options,
+		{ ...options, baseURL: BASE_URL },
 	)) as IDataObject;
 }
 
@@ -41,6 +42,7 @@ async function downloadFile(
 ): Promise<INodeExecutionData> {
 	const response = await ctx.helpers.httpRequestWithAuthentication.call(ctx, BOL_CREDENTIAL, {
 		method: 'GET',
+		baseURL: BASE_URL,
 		url: options.url,
 		headers: { Accept: options.accept },
 		qs: options.qs,
